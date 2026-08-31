@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title>Peta UPT Pemasyarakatan — Kanwil Kalimantan Timur</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-shield"></div>
+    <div class="header-text">
+      <h1 class="title-desktop">NAVIPAS</h1>
+      <p class="subtitle-desktop">Navigasi dan Informasi Wilayah Kerja Pemasyarakatan</p>
+      <h1 class="title-mobile">Ditjenpas Kaltim</h1>
+    </div>
+    <div class="header-stats">
+      <!-- ID ditambahkan di sini agar JS bisa update angka secara otomatis -->
+      <div class="stat-box">
+        <!-- <div class="num" id="shown-count">0</div>
+        <div class="lbl">Tampil</div> -->
+      </div>
+      <div class="stat-box">
+        <div class="num" id="total-count">0</div>
+        <div class="lbl">Total UPT</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+    <div id="map"></div>
+
+    <!-- FAB Search Button (Bottom Left) -->
+    <div id="searchToggle">🔍</div>
+
+    <!-- Reset Zoom Button (Bottom Right) -->
+    <div id="resetZoomBtn" title="Reset Tampilan">
+      <span class="rzoom-icon">⊙</span>
+      <span class="rzoom-label">Reset</span>
+    </div>
+
+    <!-- Legend Button -->
+    <div id="legendBtn">
+      <span class="lb-icon">🗺</span>
+      <span class="lb-label">Info</span>
+    </div>
+
+    <!-- Legend Panel -->
+    <div id="legendPanel">
+      <div class="leg-title">Keterangan Warna</div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:#4a9ede"></div>Lapas
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:#5c2f1e"></div>Rutan
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:#e882b0"></div>LPP (Perempuan)
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:#a78bfa"></div>LPKA (Anak)
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:#2ec48a"></div>LPN (Narkotika)
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:#fb923c"></div>Bapas
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:#f87171"></div>Kanwil
+      </div>
+    </div>
+
+    <!-- Slide-up search panel -->
+    <div id="searchPanel">
+      <div class="panel-inner">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Cari nama UPT" autocomplete="off" autocorrect="off"
+            autocapitalize="off" spellcheck="false" />
+        </div>
+        <div class="filter-pills">
+          <span class="pill all active" data-filter="all">Semua</span>
+          <span class="pill lapas" data-filter="lapas">Lapas</span>
+          <span class="pill rutan" data-filter="rutan">Rutan</span>
+          <span class="pill lpp" data-filter="lpp">LPP</span>
+          <span class="pill lpka" data-filter="lpka">LPKA</span>
+          <span class="pill lpn" data-filter="lpn">LPN</span>
+          <span class="pill bapas" data-filter="bapas">Bapas</span>
+          <span class="pill kanwil" data-filter="kanwil">Kanwil</span>
+        </div>
+      </div>
+      <div id="facilityList"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>
