@@ -116,8 +116,10 @@
             .filter(f => f.id && !isNaN(f.lat) && !isNaN(f.lng));
 
           // Fitur Otomatis Angka Total UPT
-          document.getElementById('total-count').textContent = facilities.length;
-          document.getElementById('shown-count').textContent = facilities.length;
+          const totalCountEl = document.getElementById('total-count');
+          if (totalCountEl) totalCountEl.textContent = facilities.length;
+          const shownCountEl = document.getElementById('shown-count');
+          if (shownCountEl) shownCountEl.textContent = facilities.length;
 
           loadingEl.style.opacity = '0';
           setTimeout(() => loadingEl.remove(), 500);
@@ -553,7 +555,8 @@
             }
           }
         });
-        document.getElementById('shown-count').textContent = count;
+        const shownCountEl = document.getElementById('shown-count');
+        if (shownCountEl) shownCountEl.textContent = count;
       }
 
       // ── RESET ZOOM & AUTO-FIT LAYAR ────────────────────────────────────────────
